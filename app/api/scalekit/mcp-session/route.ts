@@ -5,7 +5,7 @@ let scalekitClient: ScalekitClient | null = null;
 
 function getScalekit() {
   if (!scalekitClient) {
-    const envUrl = process.env.SCALEKIT_ENV_URL;
+    const envUrl = process.env.SCALEKIT_ENVIRONMENT_URL;
     const clientId = process.env.SCALEKIT_CLIENT_ID;
     const clientSecret = process.env.SCALEKIT_CLIENT_SECRET;
 
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
     // Get management token
     const managementToken = await scalekit.getClientAccessToken();
 
-    const base = process.env.SCALEKIT_ENV_URL!.replace(/\/$/, '');
+    const base = process.env.SCALEKIT_ENVIRONMENT_URL!.replace(/\/$/, '');
 
     // 1. Check connected accounts for this config + identifier (recommended)
     let connectedAccounts: any = null;

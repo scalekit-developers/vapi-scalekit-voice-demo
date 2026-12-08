@@ -30,7 +30,7 @@
 const { ScalekitClient } = require('@scalekit-sdk/node');
 
 async function main() {
-  const envUrl = process.env.SCALEKIT_ENV_URL;
+  const envUrl = process.env.SCALEKIT_ENVIRONMENT_URL;
   const clientId = process.env.SCALEKIT_CLIENT_ID;
   const clientSecret = process.env.SCALEKIT_CLIENT_SECRET;
   const configId = process.env.SCALEKIT_MCP_CONFIG_ID;
@@ -39,7 +39,7 @@ async function main() {
 
   if (!envUrl || !clientId || !clientSecret || !configId || !identifier) {
     console.error('❌ Missing required env vars. Make sure .env.local has:');
-    console.error('   SCALEKIT_ENV_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET,');
+    console.error('   SCALEKIT_ENVIRONMENT_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET,');
     console.error('   SCALEKIT_MCP_CONFIG_ID, TEST_IDENTIFIER (or NEXT_PUBLIC_TEST_SCALEKIT_CONNECTION_ID)');
     process.exit(1);
   }
