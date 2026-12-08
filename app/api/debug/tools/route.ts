@@ -5,13 +5,13 @@ let scalekitClient: ScalekitClient | null = null;
 
 function getScalekit() {
   if (!scalekitClient) {
-    const envUrl = process.env.SCALEKIT_ENV_URL;
+    const envUrl = process.env.SCALEKIT_ENVIRONMENT_URL;
     const clientId = process.env.SCALEKIT_CLIENT_ID;
     const clientSecret = process.env.SCALEKIT_CLIENT_SECRET;
 
     if (!envUrl || !clientId || !clientSecret) {
       throw new Error(
-        'Missing SCALEKIT_ENV_URL, SCALEKIT_CLIENT_ID or SCALEKIT_CLIENT_SECRET. ' +
+        'Missing SCALEKIT_ENVIRONMENT_URL, SCALEKIT_CLIENT_ID or SCALEKIT_CLIENT_SECRET. ' +
           'Set them in .env.local (server-side only).'
       );
     }
@@ -111,7 +111,7 @@ export async function GET() {
       {
         error: message,
         identifier,
-        hint: 'Set SCALEKIT_* env vars. Make sure TEST_IDENTIFIER matches an ACTIVE connection in the Scalekit AgentKit dashboard. Visit /api/debug/tools after starting the server.',
+        hint: 'Set SCALEKIT_* env vars. Make sure TEST_IDENTIFIER matches an ACTIVE connection in the Scalekit dashboard. Visit /api/debug/tools after starting the server.',
       },
       { status: 500 }
     );

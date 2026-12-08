@@ -1,6 +1,6 @@
 # Vapi + Scalekit Voice + Tools Demo
 
-A focused, production-oriented prototype showing how to combine **Vapi** (voice AI assistants) with **Scalekit AgentKit** (per-user authenticated tool calling).
+A focused, production-oriented prototype showing how to combine **Vapi** (voice AI assistants) with **Scalekit** (per-user authenticated tool calling).
 
 **Goal of this project**: Let a voice assistant speak naturally and then securely perform real actions (e.g. list Google Calendar events) on behalf of an authenticated user — without ever exposing raw OAuth tokens to the LLM or the voice platform.
 
@@ -94,7 +94,7 @@ Two hard problems appear immediately:
 1. **Authentication & Authorization** — The voice agent must act as a specific user. You cannot give the LLM long-lived tokens. You need short-lived, scoped, auditable access tied to a real human identity.
 2. **Tool surface for voice** — Vapi needs to know what actions are possible and how to call them. The actions must be reliable, well-described, and return speakable results.
 
-Scalekit AgentKit solves the first problem by providing:
+Scalekit solves the first problem by providing:
 - OAuth connection management per user (`identifier`)
 - A clean `executeTool({ toolName, toolInput, identifier, connector? })` surface (toolName often carries connector prefix e.g. `googlecalendar_*`; see webhook for current bridge usage)
 - Optional Virtual MCP servers for dynamic discovery
@@ -138,7 +138,7 @@ Our Next.js Webhook (/api/vapi/webhook)
    │      toolInput: { calendar_id: "primary", ... }
    │    })
    ▼
-Scalekit AgentKit
+Scalekit
    │
    │ 8. Looks up the user's active Google Calendar connection for that identifier
    │ 9. Executes the real Google Calendar API call (with short-lived token)
@@ -180,7 +180,7 @@ npm install @vapi-ai/web @scalekit-sdk/node
 **Why?**
 - We start fresh so we don't inherit unrelated complexity (billing, auth UI, etc.).
 - `@vapi-ai/web` is the official browser SDK that gives us `new Vapi(publicKey)` and `vapi.start(...)`.
-- `@scalekit-sdk/node` gives us the server-side client that knows how to talk to Scalekit AgentKit (`actions.executeTool`, connections, etc.).
+- `@scalekit-sdk/node` gives us the server-side client that knows how to talk to Scalekit (`actions.executeTool`, connections, etc.).
 
 ### 2. Add environment variables
 
@@ -196,7 +196,7 @@ Minimal required keys (see `.env.example` for full comments):
 NEXT_PUBLIC_VAPI_PUBLIC_KEY=pk_...
 VAPI_PRIVATE_KEY=sk_...                 # only needed if you create tools via API
 
-SCALEKIT_ENV_URL=...
+SCALEKIT_ENVIRONMENT_URL=...
 SCALEKIT_CLIENT_ID=...
 SCALEKIT_CLIENT_SECRET=...
 

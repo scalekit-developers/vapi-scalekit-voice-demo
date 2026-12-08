@@ -1,6 +1,6 @@
 # Vapi + Scalekit Integration Progress Tracker
 
-**Goal**: Integrate Vapi (for natural voice AI assistants / web & phone calls) with Scalekit AgentKit (for secure, per-user authenticated tool calling to third-party services like Google Calendar, Gmail, Slack, etc.) without exposing raw OAuth tokens to the LLM or Vapi.
+**Goal**: Integrate Vapi (for natural voice AI assistants / web & phone calls) with Scalekit (for secure, per-user authenticated tool calling to third-party services like Google Calendar, Gmail, Slack, etc.) without exposing raw OAuth tokens to the LLM or Vapi.
 
 **Core value**: Voice that can securely act on behalf of authenticated users using Scalekit's connection management + tool execution.
 
@@ -44,7 +44,7 @@
 **Validation against current docs**:
 - Vapi Custom Function tool + webhook payload/response shape: **Exact match** to https://docs.vapi.ai/tools/custom-tools.md (toolCallList, arguments, `{results: [{toolCallId, result}]}`).
 - Metadata passing: Supported and used correctly (Vapi forwards call metadata into tool messages).
-- Scalekit AgentKit: `executeTool` + `listScopedTools` + `connector` + `identifier` pattern: Matches AgentKit tools overview and SDK.
+- Scalekit: `executeTool` + `listScopedTools` + `connector` + `identifier` pattern: Matches AgentKit tools overview and SDK.
 - Tool naming: Current README emphasizes using the real Scalekit tool name (`googlecalendar_list_events`) + minimal mapper for dev resilience. Good.
 
 **Demo readiness**: Fully functional for the calendar use case. Has ngrok requirement, dashboard config steps (exact tool name + attachment), debug endpoint, and screen recording link.

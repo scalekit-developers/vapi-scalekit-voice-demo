@@ -35,7 +35,7 @@ except ImportError:
     sys.exit(1)
 
 def main():
-    env_url = os.getenv("SCALEKIT_ENV_URL")
+    env_url = os.getenv("SCALEKIT_ENVIRONMENT_URL")
     client_id = os.getenv("SCALEKIT_CLIENT_ID")
     client_secret = os.getenv("SCALEKIT_CLIENT_SECRET")
     config_id = os.getenv("SCALEKIT_MCP_CONFIG_ID")
@@ -44,7 +44,7 @@ def main():
 
     if not all([env_url, client_id, client_secret, config_id, identifier]):
         print("❌ Missing required environment variables.")
-        print("   Required: SCALEKIT_ENV_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET,")
+        print("   Required: SCALEKIT_ENVIRONMENT_URL, SCALEKIT_CLIENT_ID, SCALEKIT_CLIENT_SECRET,")
         print("             SCALEKIT_MCP_CONFIG_ID, TEST_IDENTIFIER")
         sys.exit(1)
 
